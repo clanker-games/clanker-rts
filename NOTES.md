@@ -15,6 +15,12 @@ v0.3, dated today, and commits nothing. -->
 
 ## Fixes
 
+# v0.7 · 2026-12-18
+
+## Fixes
+
+- The version is numbered as every Clanker game's now: v0.7 is v7, with nothing else changed.
+
 # v7 · 2026-12-13
 
 ## Gameplay
