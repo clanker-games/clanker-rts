@@ -425,6 +425,7 @@ impl Game for World {
     const NAME: &'static str = "rts";
     /// The window's, the page's and the macOS app's name.
     const TITLE: &'static str = "Claim Jumpers";
+    const ICON: Option<&'static [u8]> = Some(include_bytes!("../icon.png"));
 
     /// Every file in `assets/`, by its path from that folder.
     const ASSETS: &'static [AssetFile<'static>] = &[
