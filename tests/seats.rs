@@ -227,6 +227,47 @@ fn either_seat_pauses_and_resumes() {
 }
 
 #[test]
+fn only_the_match_is_time_played_for_every_seat() {
+    let mut world = World::new(1, Tuning::default());
+    let start = Input { start: true, ..Input::NONE };
+    let all = |world: &World, played: bool| (0..4).all(|seat| world.in_play(seat) == played);
+    as_seat(&mut world, 0, Input::NONE);
+    assert_eq!(world.screen, Screen::Title);
+    assert!(all(&world, false));
+    as_seat(&mut world, 0, start);
+    as_seat(&mut world, 0, Input::NONE);
+    assert_eq!(world.screen, Screen::Play);
+    // Green and yellow have no fort in a duel, and watch it.
+    assert!(!world.seated(2) && all(&world, true));
+    as_seat(&mut world, 1, start);
+    as_seat(&mut world, 1, Input::NONE);
+    assert_eq!(world.screen, Screen::Paused);
+    assert!(all(&world, false));
+    as_seat(&mut world, 0, start);
+    assert!(all(&world, true));
+
+    // Either fort's fall is the end, which waits for a click to the title.
+    for (team, screen) in [(Team::Red, Screen::Won), (Team::Blue, Screen::Lost)] {
+        if let Some(fort) = world.terrain.forts.iter_mut().find(|fort| fort.team == team) {
+            fort.hp = 0.0;
+        }
+        as_seat(&mut world, 0, Input::NONE);
+        assert_eq!(world.screen, screen);
+        assert!(all(&world, false));
+        for _ in 0..rts::END_HOLD {
+            as_seat(&mut world, 0, Input::NONE);
+        }
+        as_seat(&mut world, 0, start);
+        assert_eq!(world.screen, Screen::Title);
+        assert!(all(&world, false));
+        as_seat(&mut world, 0, Input::NONE);
+        as_seat(&mut world, 0, start);
+        assert_eq!(world.screen, Screen::Play);
+        assert!(all(&world, true));
+    }
+}
+
+#[test]
 fn a_charge_is_drawn_for_its_own_side_and_never_for_its_foe() {
     let mut world = common::world("skirmish");
     let at = world.squads[0].pos + vec2(0.0, 30.0);

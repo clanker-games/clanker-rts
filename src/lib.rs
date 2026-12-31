@@ -992,6 +992,13 @@ impl Game for World {
         Some((middle.x, middle.y))
     }
 
+    /// The launcher's time played (the engine's A226) leaves out the title, the
+    /// pause of `start`, and the win or the loss. The screen is every seat's,
+    /// and a seat that watches the match counts it.
+    fn in_play(&self, _seat: u32) -> bool {
+        self.screen == Screen::Play
+    }
+
     fn goals(&self, goals: &mut Goals) {
         goals.reach("claim_taken", self.terrain.claims.iter().any(|claim| claim.owner == Some(Team::Blue)));
         goals.reach("recruited", self.squads_of(Team::Blue).count() > 3);
