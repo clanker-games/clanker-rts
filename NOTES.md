@@ -13,9 +13,13 @@ v0.3, dated today, and commits nothing. -->
 
 ## Interface
 
-- The launcher shows how long you have played, without the title, the menu, pauses and the end of a match. It counts from this version on.
-
 ## Fixes
+
+# v0.9 · 2026-12-31
+
+## Interface
+
+- The launcher shows how long you have played, without the title, the menu, pauses and the end of a match. It counts from this version on.
 
 # v0.8 · 2026-12-23
 
